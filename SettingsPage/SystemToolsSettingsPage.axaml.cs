@@ -24,6 +24,7 @@ using ClassIsland.Core.Abstractions.Services;
 namespace SystemTools;
 
 [HidePageTitle]
+[Group("systemtools.settings")]
 [SettingsPageInfo("systemtools.settings.main", "主设置", "", "")]
 public partial class SystemToolsSettingsPage : SettingsPageBase
 {

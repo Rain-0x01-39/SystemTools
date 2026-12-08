@@ -20,6 +20,7 @@ using SystemTools.Shared;
 namespace SystemTools;
 
 [HidePageTitle]
+[Group("systemtools.settings")]
 [SettingsPageInfo("systemtools.settings.about", "关于", "\uE9E4", "\uE9E4")]
 public partial class AboutSettingsPage : SettingsPageBase
 {

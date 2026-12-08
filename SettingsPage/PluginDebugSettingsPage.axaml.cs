@@ -12,6 +12,7 @@ using SystemTools.Shared;
 namespace SystemTools;
 
 [HidePageTitle]
+[Group("systemtools.settings")]
 [SettingsPageInfo(
     "systemtools.settings.pluginDebug",
     "插件调试",

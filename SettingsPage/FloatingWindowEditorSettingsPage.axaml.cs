@@ -29,6 +29,7 @@ using SystemTools.Shared;
 namespace SystemTools;
 
 [HidePageTitle]
+[Group("systemtools.settings")]
 [SettingsPageInfo("systemtools.settings.floating", "悬浮窗编辑", "", "")]
 public partial class FloatingWindowEditorSettingsPage : SettingsPageBase
 {

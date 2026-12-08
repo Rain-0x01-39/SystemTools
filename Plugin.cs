@@ -296,7 +296,7 @@ public partial class Plugin : PluginBase
         AppBase.Current.AppStopping += OnAppStopping;
 
         // ========== 注册设置页面分组 ==========
-        AppBase.Current.AppStarted += (_, _) => RegisterSettingsPageGroup(services);
+        services.AddSettingsPageGroup("systemtools.settings", "\uE079", "SystemTools 设置");
     }
 
     #region 依赖检查
@@ -1001,38 +1001,6 @@ public partial class Plugin : PluginBase
         if (items.Count > 0)
         {
             IActionService.ActionMenuTree["SystemTools 行动"]["ClassIsland…"].AddRange(items);
-        }
-    }
-
-    #endregion
-
-    #region 设置页面分组
-
-    private void RegisterSettingsPageGroup(IServiceCollection services)
-    {
-        if (InjectServices.TryGetAddSettingsPageGroupMethod(out var addSettingsPageGroupMethod))
-        {
-            addSettingsPageGroupMethod.Invoke(
-                null,
-                [services, "systemtools.settings", "\uE079", "SystemTools 设置"]);
-
-            var groupIdProperty = InjectServices.GetSettingsPageInfoGroupIdProperty();
-
-            foreach (var info in SettingsWindowRegistryService.Registered
-                         .Where(info => info.Id.StartsWith("systemtools.settings")))
-            {
-                groupIdProperty?.SetValue(info, "systemtools.settings");
-            }
-        }
-        else
-        {
-            var nameField = InjectServices.GetSettingsPageInfoNameField();
-            foreach (var info in SettingsWindowRegistryService.Registered
-                         .Where(info => info.Id.StartsWith("systemtools.settings")))
-            {
-                var currentName = (string?)nameField.GetValue(info);
-                nameField.SetValue(info, "SystemTools 设置 - " + currentName);
-            }
         }
     }
 

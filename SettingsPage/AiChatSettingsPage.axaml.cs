@@ -23,6 +23,7 @@ using SystemTools.Shared;
 namespace SystemTools;
 
 [HidePageTitle]
+[Group("systemtools.settings")]
 [SettingsPageInfo("systemtools.settings.aiChat", "AI 对话", "\uEFFF", "\uEFFF")]
 public partial class AiChatSettingsPage : SettingsPageBase
 {

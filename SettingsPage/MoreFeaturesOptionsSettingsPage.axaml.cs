@@ -15,6 +15,7 @@ using SystemTools.Shared;
 using ClassIsland.Shared;
 namespace SystemTools;
 
+[Group("systemtools.settings")]
 [SettingsPageInfo("systemtools.settings.more", "更多功能选项…", "\uE28E", "\uE28E", true)]
 public partial class MoreFeaturesOptionsSettingsPage : SettingsPageBase
 {
